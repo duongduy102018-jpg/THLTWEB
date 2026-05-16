@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ hàng - Phụ Kiện Thú Cưng</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header compact-header">
+        <div class="logo-box">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <div>
+                <h1>Giỏ Hàng</h1>
+                <p>Kiểm tra phụ kiện thú cưng trước khi đặt hàng</p>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <ul>
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="sanpham.html">Sản phẩm</a></li>
+            <li><a href="lienhe.html">Liên hệ</a></li>
+            <li><a class="active" href="cart.html">Giỏ hàng</a></li>
+        </ul>
+    </nav>
+
+    <main class="cart-container">
+        <h2><i class="fa-solid fa-basket-shopping"></i> Sản phẩm trong giỏ hàng</h2>
+
+        <div id="cartList"></div>
+
+        <div class="cart-summary" id="cartSummary">
+            <div class="total" id="totalPrice"></div>
+
+            <div class="cart-actions">
+                <a href="sanpham.html" class="back-btn">
+                    Tiếp tục mua sắm
+                </a>
+
+                <a href="checkout.html" class="checkout-btn">
+                    <i class="fa-solid fa-credit-card"></i> Thanh toán
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-item">
+            <h3>Dịch vụ</h3>
+            <p>Xem phụ kiện, chi tiết sản phẩm và quản lý giỏ hàng.</p>
+        </div>
+
+        <div class="footer-item">
+            <h3>Liên hệ</h3>
+            <p>Email: phukienthucung@gmail.com</p>
+            <p>Hotline: 0842 902 451</p>
+        </div>
+    </footer>
+
+    <script>
+        function formatMoney(number) {
+            return Number(number).toLocaleString("vi-VN") + " VNĐ";
+        }
+
+        function displayCart() {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            let cartList = document.getElementById("cartList");
+            let totalPrice = document.getElementById("totalPrice");
+            let cartSummary = document.getElementById("cartSummary");
+
+            cartList.innerHTML = "";
+
+            if (cart.length === 0) {
+                cartList.innerHTML = "<p class='empty-cart'>Giỏ hàng của bạn đang trống.</p>";
+                totalPrice.innerText = "";
+                cartSummary.style.display = "none";
+                return;
+            }
+
+            cartSummary.style.display = "block";
+
+            let total = 0;
+
+            cart.forEach(function(item, index) {
+                let itemTotal = item.price * item.quantity;
+                total += itemTotal;
+
+                cartList.innerHTML += `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}">
+
+                        <div class="cart-info">
+                            <h3>${item.name}</h3>
+                            <p>Giá: ${formatMoney(item.price)}</p>
+
+                            <div class="quantity-box">
+                                <button onclick="decreaseQuantity(${index})">-</button>
+                                <span>${item.quantity}</span>
+                                <button onclick="increaseQuantity(${index})">+</button>
+                            </div>
+
+                            <p>Thành tiền: ${formatMoney(itemTotal)}</p>
+                        </div>
+
+                        <button class="remove-btn" onclick="removeItem(${index})">
+                            <i class="fa-solid fa-trash"></i> Xóa
+                        </button>
+                    </div>
+                `;
+            });
+
+            totalPrice.innerText = "Tổng tiền: " + formatMoney(total);
+        }
+
+        function increaseQuantity(index) {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            cart[index].quantity += 1;
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+            displayCart();
+        }
+
+        function decreaseQuantity(index) {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            if (cart[index].quantity > 1) {
+                cart[index].quantity -= 1;
+            } else {
+                cart.splice(index, 1);
+            }
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+            displayCart();
+        }
+
+        function removeItem(index) {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            cart.splice(index, 1);
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+            displayCart();
+        }
+
+        window.addEventListener("DOMContentLoaded", displayCart);
+    </script>
+
+</body>
+</html>

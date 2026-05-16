@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký - Phụ Kiện Thú Cưng</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header compact-header">
+        <div class="logo-box">
+            <i class="fa-solid fa-user-plus"></i>
+            <div>
+                <h1>Đăng Ký</h1>
+                <p>Tạo tài khoản để mua phụ kiện thú cưng dễ dàng hơn</p>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <ul>
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="sanpham.html">Sản phẩm</a></li>
+            <li><a href="lienhe.html">Liên hệ</a></li>
+            <li><a href="cart.html">Giỏ hàng</a></li>
+            <li><a class="active" href="register.html">Đăng ký</a></li>
+        </ul>
+    </nav>
+
+    <main class="auth-container">
+
+        <section class="auth-box">
+            <h2><i class="fa-solid fa-user-plus"></i> Tạo tài khoản</h2>
+
+            <input type="text" id="registerFullname" placeholder="Họ và tên">
+            <input type="text" id="registerUsername" placeholder="Tên đăng nhập">
+            <input type="email" id="registerEmail" placeholder="Email">
+            <input type="password" id="registerPassword" placeholder="Mật khẩu">
+
+            <button class="auth-btn" onclick="registerAccount()">
+                Đăng ký
+            </button>
+
+            <p class="auth-note">
+                Đã có tài khoản?
+                <a href="login.html">Đăng nhập</a>
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-item">
+            <h3>Dịch vụ</h3>
+            <p>Xem phụ kiện, chi tiết sản phẩm và quản lý giỏ hàng.</p>
+        </div>
+
+        <div class="footer-item">
+            <h3>Liên hệ</h3>
+            <p>Email: phukienthucung@gmail.com</p>
+            <p>Hotline: 0842 902 451</p>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+
+</body>
+</html>

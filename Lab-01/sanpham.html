@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sản phẩm - Phụ Kiện Thú Cưng</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header compact-header">
+        <div class="logo-box">
+            <i class="fa-solid fa-bone"></i>
+            <div>
+                <h1>Danh Sách Phụ Kiện Thú Cưng</h1>
+                <p>Các sản phẩm chất lượng dành cho chó, mèo và thú cưng</p>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <ul>
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a class="active" href="sanpham.html">Sản phẩm</a></li>
+            <li><a href="lienhe.html">Liên hệ</a></li>
+            <li><a href="cart.html">Giỏ hàng</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+
+        <section class="product-tools">
+            <div class="tool-title">
+                <h2><i class="fa-solid fa-magnifying-glass"></i> Tìm kiếm phụ kiện</h2>
+                <p>Tìm nhanh sản phẩm theo tên hoặc chọn mức giá phù hợp.</p>
+            </div>
+
+            <div class="tool-controls">
+                <input type="text" id="searchInput" placeholder="Nhập tên sản phẩm, ví dụ: vòng cổ, balo, sữa tắm...">
+
+                <select id="priceFilter">
+                    <option value="all">Tất cả mức giá</option>
+                    <option value="under100">Dưới 100.000 VNĐ</option>
+                    <option value="100to200">100.000 - 200.000 VNĐ</option>
+                    <option value="over200">Trên 200.000 VNĐ</option>
+                </select>
+            </div>
+
+            <p id="searchResultText" class="search-result-text"></p>
+        </section>
+
+        <section class="category-filter">
+            <h2><i class="fa-solid fa-list"></i> Danh mục sản phẩm</h2>
+
+            <div class="category-buttons">
+                <button class="category-btn active" onclick="filterCategory('all', this)">Tất cả</button>
+                <button class="category-btn" onclick="filterCategory('vongco', this)">Vòng cổ & dây dắt</button>
+                <button class="category-btn" onclick="filterCategory('quanao', this)">Quần áo</button>
+                <button class="category-btn" onclick="filterCategory('dochoi', this)">Đồ chơi</button>
+                <button class="category-btn" onclick="filterCategory('vanchuyen', this)">Vận chuyển</button>
+                <button class="category-btn" onclick="filterCategory('anuong', this)">Ăn uống</button>
+                <button class="category-btn" onclick="filterCategory('chamsoc', this)">Chăm sóc</button>
+                <button class="category-btn" onclick="filterCategory('vesinh', this)">Vệ sinh</button>
+            </div>
+        </section>
+
+        <section class="product-list" id="sanpham">
+
+            <div class="product-card" data-category="vongco" data-name="vòng cổ thú cưng" data-price="100000">
+                <span class="product-badge">Bán chạy</span>
+                <a href="detail.html" onclick="viewDetail(1, 'Vòng cổ thú cưng', 100000, 'images/vongco.jpg', 'Vòng cổ thú cưng dùng cho chó mèo nhỏ và vừa. Sản phẩm gồm 1 vòng cổ có khóa cài chắc chắn, dây đeo mềm, dễ điều chỉnh kích thước theo cổ thú cưng. Vòng cổ giúp nhận diện thú cưng, tạo điểm nhấn dễ thương và có thể dùng khi đi dạo hoặc chụp ảnh. Chất liệu nhẹ, không gây khó chịu khi đeo trong thời gian dài.')">
+                    <img src="images/vongco.jpg" alt="Vòng cổ thú cưng">
+                    <h2>Vòng cổ thú cưng</h2>
+                </a>
+                <div class="rating"><i class="fa-solid fa-star"></i> ★★★★★ 4.8/5</div>
+                <p>Vòng cổ dễ thương, phù hợp cho chó mèo.</p>
+                <p class="price">Giá: 100.000 VNĐ</p>
+
+                <button class="btn buy-btn" onclick="buyNow(1, 'Vòng cổ thú cưng', 100000, 'images/vongco.jpg')">
+                    <i class="fa-solid fa-bag-shopping"></i> Mua ngay
+                </button>
+
+                <button class="btn cart-btn" onclick="addToCart(1, 'Vòng cổ thú cưng', 100000, 'images/vongco.jpg')">
+                    <i class="fa-solid fa-cart-plus"></i> Thêm giỏ hàng
+                </button>
+            </div>
+
+            <div class="product-card" data-category="vongco" data-name="dây dắt chó mèo" data-price="150000">
+                <span class="product-badge">Yêu thích</span>
+                <a href="detail.html" onclick="viewDetail(2, 'Dây dắt chó mèo', 150000, 'images/daydat.jpg', 'Dây dắt chó mèo dùng khi đưa thú cưng đi dạo, đi công viên hoặc đi khám thú y. Sản phẩm gồm 1 dây dắt chắc chắn, tay cầm dễ nắm, móc khóa kim loại tiện lợi để gắn vào vòng cổ hoặc đai ngực. Dây có độ bền tốt, giúp kiểm soát thú cưng an toàn hơn khi di chuyển ngoài trời.')">
+                    <img src="images/daydat.jpg" alt="Dây dắt chó mèo">
+                    <h2>Dây dắt chó mèo</h2>
+                </a>
+                <div class="rating"><i class="fa-solid fa-star"></i> ★★★★★ 4.7/5</div>
+                <p>Dây dắt chắc chắn, tiện lợi khi đưa thú cưng đi dạo.</p>
+                <p class="price">Giá: 150.000 VNĐ</p>
+
+                <button class="btn buy-btn" onclick="buyNow(2, 'Dây dắt chó mèo', 150000, 'images/daydat.jpg')">
+                    <i class="fa-solid fa-bag-shopping"></i> Mua ngay
+                </button>
+
+                <button class="btn cart-btn" onclick="addToCart(2, 'Dây dắt chó mèo', 150000, 'images/daydat.jpg')">
+                    <i class="fa-solid fa-cart-plus"></i> Thêm giỏ hàng
+                </button>
+            </div>
+
+            <div class="product-card" data-category="quanao" data-name="áo thú cưng" data-price="120000">
+                <span class="product-badge">Mới</span>
+                <a href="detail.html" onclick="viewDetail(3, 'Áo thú cưng', 120000, 'images/aothucung.jpg', 'Áo thú cưng phù hợp cho chó mèo nhỏ, giúp thú cưng thêm đáng yêu và giữ ấm nhẹ khi thời tiết se lạnh. Sản phẩm gồm 1 áo mặc cho thú cưng, chất liệu mềm, dễ mặc và dễ tháo. Thiết kế gọn nhẹ, không làm thú cưng bị vướng víu khi đi lại, thích hợp mặc ở nhà, đi chơi hoặc chụp ảnh.')">
+                    <img src="images/aothucung.jpg" alt="Áo thú cưng">
+                    <h2>Áo thú cưng</h2>
+                </a>
+                <div class="rating"><i class="fa-solid fa-star"></i> ★★★★★ 4.8/5</div>
+                <p>Áo xinh xắn, mềm mại, giúp thú cưng thêm đáng yêu.</p>
+                <p class="price">Giá: 120.000 VNĐ</p>
+
+                <button class="btn buy-btn" onclick="buyNow(3, 'Áo thú cưng', 120000, 'images/aothucung.jpg')">
+                    <i class="fa-solid fa-bag-shopping"></i> Mua ngay
+                </button>
+
+                <button class="btn cart-btn" onclick="addToCart(3, 'Áo thú cưng', 120000, 'images/aothucung.jpg')">
+                    <i class="fa-solid fa-cart-plus"></i> Thêm giỏ hàng
+                </button>
+            </div>
+
+            <div class="product-card" data-category="dochoi" data-name="đồ chơi gặm" data-price="80000">
+                <span class="product-badge">Giá tốt</span>
+                <a href="detail.html" onclick="viewDetail(4, 'Đồ chơi gặm', 80000, 'images/dogamcho.jpg', 'Đồ chơi gặm dành cho chó mèo, giúp thú cưng vui chơi, giảm căng thẳng và hạn chế cắn phá đồ đạc trong nhà. Sản phẩm gồm 1 món đồ chơi gặm có kích thước vừa tay, dễ cầm nắm và phù hợp cho thú cưng vận động. Có thể dùng để chơi cùng thú cưng hoặc để thú cưng tự giải trí.')">
+                    <img src="images/dogamcho.jpg" alt="Đồ chơi gặm">
+                    <h2>Đồ chơi gặm</h2>
+                </a>
+                <div class="rating"><i class="fa-solid fa-star"></i> ★★★★★ 4.9/5</div>
+                <p>Đồ chơi giúp thú cưng vui chơi và giảm căng thẳng.</p>
+                <p class="price">Giá: 80.000 VNĐ</p>
+
+                <button class="btn buy-btn" onclick="buyNow(4, 'Đồ chơi gặm', 80000, 'images/dogamcho.jpg')">
+                    <i class="fa-solid fa-bag-shopping"></i> Mua ngay
+                </button>
+
+                <button class="btn cart-btn" onclick="addToCart(4, 'Đồ chơi gặm', 80000, 'images/dogamcho.jpg')">
+                    <i class="fa-solid fa-cart-plus"></i> Thêm giỏ hàng
+                </button>
+            </div>
+
+            <div class="product-card" data-category="vanchuyen" data-name="balo vận chuyển thú cưng" data-price="200000">
+                <span class="product-badge">Tiện lợi</span>
+                <a href="detail.html" onclick="viewDetail(5, 'Balo vận chuyển thú cưng', 200000, 'images/balothucung.jpg', 'Balo vận chuyển thú cưng dùng để đưa chó mèo ra ngoài, đi chơi, đi du lịch hoặc đi khám thú y. Sản phẩm gồm 1 balo đựng thú cưng có quai đeo chắc chắn, không gian bên trong thoải mái và dễ mang theo. Thiết kế tiện lợi giúp chủ nuôi di chuyển dễ dàng hơn mà vẫn đảm bảo thú cưng được bảo vệ.')">
+                    <img src="images/balothucung.jpg" alt="Balo vận chuyển thú cưng">
+                    <h2>Balo vận chuyển thú cưng</h2>
+                </a>
+                <div class="rating"><i class="fa-solid fa-star"></i> ★★★★☆ 4.6/5</div>
+                <p>Balo tiện dụng, phù hợp khi đưa thú cưng ra ngoài.</p>
+                <p class="price">Giá: 200.000 VNĐ</p>
+
+                <button class="btn buy-btn" onclick="buyNow(5, 'Balo vận chuyển thú cưng', 200000, 'images/balothucung.jpg')">
+                    <i class="fa-solid fa-bag-shopping"></i> Mua ngay
+                </button>
+
+                <button class="btn cart-btn" onclick="addToCart(5, 'Balo vận chuyển thú cưng', 200000, 'images/balothucung.jpg')">
+                    <i class="fa-solid fa-cart-plus"></i> Thêm giỏ hàng
+                </button>
+            </div>
+
+            <div class="product-card" data-category="anuong" data-name="bát ăn thú cưng" data-price="70000">
+                <span class="product-badge">An toàn</span>
+                <a href="detail.html" onclick="viewDetail(6, 'Bát ăn thú cưng', 70000, 'images/batan.jpg', 'Bát ăn thú cưng dùng để đựng thức ăn hoặc nước uống cho chó mèo. Sản phẩm gồm 1 bát ăn có thiết kế chắc chắn, dễ vệ sinh sau khi sử dụng. Bát có kích thước phù hợp cho thú cưng nhỏ và vừa, giúp khu vực ăn uống gọn gàng, sạch sẽ hơn.')">
+                    <img src="images/batan.jpg" alt="Bát ăn thú cưng">
+                    <h2>Bát ăn thú cưng</h2>
+                </a>
+                <div class="rating"><i class="fa-solid fa-star"></i> ★★★★★ 4.8/5</div>
+                <p>Bát ăn tiện lợi, dễ vệ sinh cho chó mèo.</p>
+                <p class="price">Giá: 70.000 VNĐ</p>
+
+                <button class="btn buy-btn" onclick="buyNow(6, 'Bát ăn thú cưng', 70000, 'images/batan.jpg')">
+                    <i class="fa-solid fa-bag-shopping"></i> Mua ngay
+                </button>
+
+                <button class="btn cart-btn" onclick="addToCart(6, 'Bát ăn thú cưng', 70000, 'images/batan.jpg')">
+                    <i class="fa-solid fa-cart-plus"></i> Thêm giỏ hàng
+                </button>
+            </div>
+
+            <div class="product-card" data-category="chamsoc" data-name="lược chải lông thú cưng" data-price="90000">
+                <span class="product-badge">Chăm sóc</span>
+                <a href="detail.html" onclick="viewDetail(7, 'Lược chải lông thú cưng', 90000, 'images/luoclong.jpg', 'Lược chải lông thú cưng giúp loại bỏ lông rụng, làm mượt lông và giữ cho thú cưng luôn sạch sẽ. Sản phẩm gồm 1 lược chải có tay cầm dễ cầm, phù hợp cho chó mèo lông ngắn hoặc lông dài. Dùng thường xuyên giúp hạn chế lông rụng trong nhà và giúp thú cưng thoải mái hơn.')">
+                    <img src="images/luoclong.jpg" alt="Lược chải lông thú cưng">
+                    <h2>Lược chải lông thú cưng</h2>
+                </a>
+                <div class="rating"><i class="fa-solid fa-star"></i> ★★★★★ 4.9/5</div>
+                <p>Lược chải lông giúp thú cưng sạch sẽ, gọn gàng.</p>
+                <p class="price">Giá: 90.000 VNĐ</p>
+
+                <button class="btn buy-btn" onclick="buyNow(7, 'Lược chải lông thú cưng', 90000, 'images/luoclong.jpg')">
+                    <i class="fa-solid fa-bag-shopping"></i> Mua ngay
+                </button>
+
+                <button class="btn cart-btn" onclick="addToCart(7, 'Lược chải lông thú cưng', 90000, 'images/luoclong.jpg')">
+                    <i class="fa-solid fa-cart-plus"></i> Thêm giỏ hàng
+                </button>
+            </div>
+
+            <div class="product-card" data-category="vanchuyen" data-name="nhà ngủ thú cưng" data-price="250000">
+                <span class="product-badge">Êm ái</span>
+                <a href="detail.html" onclick="viewDetail(8, 'Nhà ngủ thú cưng', 250000, 'images/nhangu.jpg', 'Nhà ngủ thú cưng tạo không gian nghỉ ngơi riêng cho chó mèo. Sản phẩm gồm 1 nhà ngủ mềm mại, có phần đệm êm, phù hợp đặt trong phòng khách, phòng ngủ hoặc góc riêng của thú cưng. Thiết kế ấm áp giúp thú cưng cảm thấy an toàn và thoải mái khi nghỉ ngơi.')">
+                    <img src="images/nhangu.jpg" alt="Nhà ngủ thú cưng">
+                    <h2>Nhà ngủ thú cưng</h2>
+                </a>
+                <div class="rating"><i class="fa-solid fa-star"></i> ★★★★☆ 4.7/5</div>
+                <p>Nhà ngủ êm ái, tạo không gian nghỉ ngơi cho thú cưng.</p>
+                <p class="price">Giá: 250.000 VNĐ</p>
+
+                <button class="btn buy-btn" onclick="buyNow(8, 'Nhà ngủ thú cưng', 250000, 'images/nhangu.jpg')">
+                    <i class="fa-solid fa-bag-shopping"></i> Mua ngay
+                </button>
+
+                <button class="btn cart-btn" onclick="addToCart(8, 'Nhà ngủ thú cưng', 250000, 'images/nhangu.jpg')">
+                    <i class="fa-solid fa-cart-plus"></i> Thêm giỏ hàng
+                </button>
+            </div>
+
+            <div class="product-card" data-category="chamsoc" data-name="sữa tắm thú cưng" data-price="110000">
+                <span class="product-badge">Khử mùi</span>
+                <a href="detail.html" onclick="viewDetail(9, 'Sữa tắm thú cưng', 110000, 'images/suatam.jpg', 'Sữa tắm thú cưng dùng để làm sạch lông, khử mùi và chăm sóc vệ sinh cho chó mèo. Sản phẩm gồm 1 chai sữa tắm, phù hợp sử dụng định kỳ khi tắm cho thú cưng. Giúp lông thú cưng sạch hơn, thơm hơn và tạo cảm giác dễ chịu sau khi tắm.')">
+                    <img src="images/suatam.jpg" alt="Sữa tắm thú cưng">
+                    <h2>Sữa tắm thú cưng</h2>
+                </a>
+                <div class="rating"><i class="fa-solid fa-star"></i> ★★★★★ 4.8/5</div>
+                <p>Sữa tắm giúp làm sạch lông và khử mùi cho thú cưng.</p>
+                <p class="price">Giá: 110.000 VNĐ</p>
+
+                <button class="btn buy-btn" onclick="buyNow(9, 'Sữa tắm thú cưng', 110000, 'images/suatam.jpg')">
+                    <i class="fa-solid fa-bag-shopping"></i> Mua ngay
+                </button>
+
+                <button class="btn cart-btn" onclick="addToCart(9, 'Sữa tắm thú cưng', 110000, 'images/suatam.jpg')">
+                    <i class="fa-solid fa-cart-plus"></i> Thêm giỏ hàng
+                </button>
+            </div>
+
+            <div class="product-card" data-category="vesinh" data-name="khay vệ sinh mèo" data-price="180000">
+                <span class="product-badge">Cho mèo</span>
+                <a href="detail.html" onclick="viewDetail(10, 'Khay vệ sinh mèo', 180000, 'images/khayvesinh.jpg', 'Khay vệ sinh mèo dùng cho mèo nuôi trong nhà. Sản phẩm gồm 1 khay vệ sinh có thiết kế rộng rãi, dễ đặt cát vệ sinh và dễ làm sạch. Giúp giữ không gian sống sạch sẽ, hạn chế mùi và tạo thói quen vệ sinh tốt cho mèo.')">
+                    <img src="images/khayvesinh.jpg" alt="Khay vệ sinh mèo">
+                    <h2>Khay vệ sinh mèo</h2>
+                </a>
+                <div class="rating"><i class="fa-solid fa-star"></i> ★★★★★ 4.9/5</div>
+                <p>Khay vệ sinh tiện lợi, phù hợp cho mèo nuôi trong nhà.</p>
+                <p class="price">Giá: 180.000 VNĐ</p>
+
+                <button class="btn buy-btn" onclick="buyNow(10, 'Khay vệ sinh mèo', 180000, 'images/khayvesinh.jpg')">
+                    <i class="fa-solid fa-bag-shopping"></i> Mua ngay
+                </button>
+
+                <button class="btn cart-btn" onclick="addToCart(10, 'Khay vệ sinh mèo', 180000, 'images/khayvesinh.jpg')">
+                    <i class="fa-solid fa-cart-plus"></i> Thêm giỏ hàng
+                </button>
+            </div>
+
+        </section>
+
+        <aside class="sidebar">
+            <h2>Kết nối với chúng tôi</h2>
+            <p class="sidebar-text">Theo dõi cửa hàng để cập nhật phụ kiện mới cho thú cưng.</p>
+
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-facebook"></i> Facebook</a>
+                <a href="#"><i class="fa-brands fa-twitter"></i> Twitter</a>
+                <a href="#"><i class="fa-brands fa-instagram"></i> Instagram</a>
+                <a href="#"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+            </div>
+        </aside>
+
+    </main>
+
+    <footer>
+        <div class="footer-item">
+            <h3>Dịch vụ</h3>
+            <p>Xem phụ kiện, chi tiết sản phẩm và quản lý giỏ hàng.</p>
+        </div>
+
+        <div class="footer-item">
+            <h3>Liên hệ</h3>
+            <p>Email: phukienthucung@gmail.com</p>
+            <p>Hotline: 0842 902 451</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết sản phẩm - Phụ Kiện Thú Cưng</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header compact-header">
+        <div class="logo-box">
+            <i class="fa-solid fa-paw"></i>
+            <div>
+                <h1>Chi Tiết Sản Phẩm</h1>
+                <p>Thông tin phụ kiện dành cho thú cưng</p>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <ul>
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="sanpham.html">Sản phẩm</a></li>
+            <li><a href="lienhe.html">Liên hệ</a></li>
+            <li><a href="cart.html">Giỏ hàng</a></li>
+        </ul>
+    </nav>
+
+    <main class="detail-container">
+        <div class="detail-image-box">
+            <img id="productImage" src="" alt="Sản phẩm">
+        </div>
+
+        <div class="detail-info">
+            <span class="detail-tag"><i class="fa-solid fa-paw"></i> Phụ kiện thú cưng</span>
+            <h2 id="productName">Tên sản phẩm</h2>
+            <p id="productDescription" class="detail-desc">
+                Sản phẩm phụ kiện thú cưng chất lượng, phù hợp cho chó mèo sử dụng hằng ngày.
+            </p>
+            <h3 id="productPrice">Giá: 0 VNĐ</h3>
+
+            <div class="product-status">
+                <p><i class="fa-solid fa-circle-check"></i> Tình trạng: Còn hàng</p>
+                <p><i class="fa-solid fa-truck-fast"></i> Giao hàng dự kiến: 2 - 4 ngày</p>
+                <p><i class="fa-solid fa-shield-heart"></i> Phù hợp cho chó, mèo và thú cưng nhỏ</p>
+            </div>
+
+
+            <div class="product-meta-table">
+                <h3>Thông tin sản phẩm</h3>
+                <table>
+                    <tr>
+                        <th>Danh mục</th>
+                        <td>Phụ kiện thú cưng</td>
+                    </tr>
+                    <tr>
+                        <th>Phù hợp</th>
+                        <td>Chó, mèo và thú cưng nhỏ</td>
+                    </tr>
+                    <tr>
+                        <th>Tình trạng</th>
+                        <td>Còn hàng</td>
+                    </tr>
+                    <tr>
+                        <th>Giao hàng</th>
+                        <td>Dự kiến 2 - 4 ngày</td>
+                    </tr>
+                    <tr>
+                        <th>Đổi trả</th>
+                        <td>Hỗ trợ đổi trả nếu sản phẩm bị lỗi</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="detail-buttons">
+                <button class="btn-cart" onclick="addProductToCart()">
+                    <i class="fa-solid fa-cart-plus"></i> Thêm vào giỏ hàng
+                </button>
+                <a href="sanpham.html" class="back-btn">Quay lại sản phẩm</a>
+            </div>
+        </div>
+    </main>
+
+    <section class="product-detail-extra">
+        <h2>Thông tin chi tiết</h2>
+        <div class="detail-extra-grid">
+            <div class="detail-extra-item">
+                <i class="fa-solid fa-box-open"></i>
+                <h3>Sản phẩm gồm</h3>
+                <p>01 sản phẩm phụ kiện thú cưng theo đúng mẫu đã chọn trên trang sản phẩm.</p>
+            </div>
+            <div class="detail-extra-item">
+                <i class="fa-solid fa-heart"></i>
+                <h3>Công dụng</h3>
+                <p>Hỗ trợ chăm sóc, làm đẹp, vui chơi hoặc sinh hoạt hằng ngày cho chó mèo.</p>
+            </div>
+            <div class="detail-extra-item">
+                <i class="fa-solid fa-star"></i>
+                <h3>Ưu điểm</h3>
+                <p>Thiết kế tiện dụng, dễ sử dụng, phù hợp với nhu cầu nuôi thú cưng tại nhà.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="shopping-policy">
+        <h2>Chính sách mua hàng</h2>
+        <div class="policy-list">
+            <p><i class="fa-solid fa-truck"></i> Hỗ trợ giao hàng tận nơi.</p>
+            <p><i class="fa-solid fa-rotate-left"></i> Hỗ trợ đổi trả nếu sản phẩm bị lỗi.</p>
+            <p><i class="fa-solid fa-headset"></i> Tư vấn chọn sản phẩm phù hợp cho thú cưng.</p>
+            <p><i class="fa-solid fa-money-bill-wave"></i> Giá bán rõ ràng, không phát sinh chi phí ẩn.</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-item">
+            <h3>Dịch vụ</h3>
+            <p>Xem phụ kiện, chi tiết sản phẩm và quản lý giỏ hàng.</p>
+        </div>
+        <div class="footer-item">
+            <h3>Liên hệ</h3>
+            <p>Email: phukienthucung@gmail.com</p>
+            <p>Hotline: 0842 902 451</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentProduct = null;
+
+        window.addEventListener("DOMContentLoaded", function () {
+            const data = localStorage.getItem("selectedProduct");
+
+            if (data) {
+                currentProduct = JSON.parse(data);
+                document.getElementById("productImage").src = currentProduct.image;
+                document.getElementById("productName").innerText = currentProduct.name;
+                document.getElementById("productDescription").innerText = currentProduct.desc || "Sản phẩm phụ kiện thú cưng chất lượng, dễ sử dụng và phù hợp cho chó mèo.";
+                document.getElementById("productPrice").innerText = "Giá: " + Number(currentProduct.price).toLocaleString("vi-VN") + " VNĐ";
+            } else {
+                document.getElementById("productImage").src = "images/vongco.jpg";
+                document.getElementById("productName").innerText = "Không tìm thấy sản phẩm";
+                document.getElementById("productDescription").innerText = "Vui lòng quay lại trang sản phẩm và chọn sản phẩm cần xem.";
+                document.getElementById("productPrice").innerText = "";
+            }
+        });
+
+        function addProductToCart() {
+            if (!currentProduct) {
+                alert("Không có sản phẩm để thêm vào giỏ hàng!");
+                return;
+            }
+
+            addToCart(currentProduct.id, currentProduct.name, currentProduct.price, currentProduct.image);
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
